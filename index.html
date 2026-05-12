@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Girlfriend Proposal 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+overflow-x:hidden;
+background:
+linear-gradient(rgba(255,245,248,0.88),rgba(255,245,248,0.88)),
+url('https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1974&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+min-height:100vh;
+color:#444;
+position:relative;
+}
+
+/* floating flowers */
+
+.flower{
+position:fixed;
+font-size:24px;
+animation:float 10s linear infinite;
+opacity:0.5;
+z-index:1;
+pointer-events:none;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh) rotate(0deg);
+opacity:0;
+}
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:1;
+}
+}
+
+/* newspaper pieces */
+
+.paper{
+position:absolute;
+background:#fffaf0;
+padding:10px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+transform:rotate(-6deg);
+font-size:12px;
+font-family:'Caveat',cursive;
+color:#666;
+}
+
+.paper1{
+top:40px;
+left:20px;
+}
+
+.paper2{
+bottom:50px;
+right:20px;
+transform:rotate(8deg);
+}
+
+/* page styling */
+
+.page{
+display:none;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:30px;
+position:relative;
+z-index:2;
+}
+
+.active{
+display:flex;
+}
+
+.card{
+width:100%;
+max-width:420px;
+background:rgba(255,255,255,0.78);
+backdrop-filter:blur(10px);
+padding:28px;
+border-radius:35px;
+box-shadow:0 10px 40px rgba(255,105,180,0.18);
+position:relative;
+overflow:hidden;
+}
+
+.card::before{
+content:'';
+position:absolute;
+top:-40px;
+right:-40px;
+width:120px;
+height:120px;
+background:#ffd5e7;
+border-radius:50%;
+opacity:0.5;
+}
+
+.card::after{
+content:'';
+position:absolute;
+bottom:-50px;
+left:-50px;
+width:140px;
+height:140px;
+background:#ffe8f1;
+border-radius:50%;
+opacity:0.5;
+}
+
+h1{
+font-family:'Caveat',cursive;
+font-size:3rem;
+color:#ff4f8b;
+text-align:center;
+margin-bottom:15px;
+}
+
+.subtitle{
+text-align:center;
+color:#777;
+margin-bottom:20px;
+}
+
+.password-display{
+height:60px;
+background:#fff0f6;
+border-radius:18px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:2rem;
+margin-bottom:20px;
+letter-spacing:8px;
+color:#ff4f8b;
+font-weight:600;
+}
+
+.keypad{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:12px;
+}
+
+.key{
+padding:18px;
+border:none;
+border-radius:18px;
+background:#ffe3ee;
+font-size:1.2rem;
+font-weight:600;
+cursor:pointer;
+transition:0.25s;
+color:#ff4f8b;
+}
+
+.key:hover{
+background:#ffd0e3;
+transform:scale(1.05);
+}
+
+.memory-gallery{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:20px;
+}
+
+.memory-gallery img{
+width:100%;
+height:130px;
+object-fit:cover;
+border-radius:18px;
+border:4px solid white;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.note{
+margin-top:20px;
+background:#fff0f6;
+padding:15px;
+border-radius:18px;
+font-size:14px;
+line-height:1.6;
+color:#666;
+}
+
+.btn{
+width:100%;
+padding:15px;
+margin-top:18px;
+border:none;
+border-radius:30px;
+font-size:1rem;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+}
+
+.primary{
+background:#ff4f8b;
+color:white;
+}
+
+.primary:hover{
+transform:scale(1.03);
+}
+
+.secondary{
+background:#ffe3ee;
+color:#ff4f8b;
+}
+
+.question-image{
+width:100%;
+border-radius:25px;
+margin-bottom:20px;
+}
+
+.buttons{
+display:flex;
+justify-content:center;
+gap:20px;
+margin-top:25px;
+position:relative;
+height:70px;
+}
+
+.answer{
+padding:14px 28px;
+border:none;
+border-radius:30px;
+font-size:1rem;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+}
+
+.yes{
+background:#ff4f8b;
+color:white;
+}
+
+.no{
+background:#ffe3ee;
+color:#ff4f8b;
+position:absolute;
+right:0;
+}
+
+.final{
+text-align:center;
+}
+
+.final h2{
+font-size:2.6rem;
+font-family:'Caveat',cursive;
+color:#ff4f8b;
+margin-bottom:20px;
+}
+
+.final p{
+font-size:1rem;
+line-height:1.8;
+color:#666;
+}
+
+.love-letter{
+margin-top:25px;
+background:#fff0f6;
+padding:20px;
+border-radius:20px;
+font-family:'Caveat',cursive;
+font-size:1.5rem;
+color:#ff4f8b;
+}
+
+.music-note{
+position:absolute;
+top:15px;
+right:15px;
+font-size:24px;
+animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-6px);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="paper paper1">
+our little love story 💌
+</div>
+
+<div class="paper paper2">
+forever starts here 🌸
+</div>
+
+<!-- PAGE 1 PASSWORD -->
+
+<div class="page active" id="page1">
+
+<div class="card">
+
+<h1>Secret Entry 💖</h1>
+
+<p class="subtitle">
+Only someone special can enter ✨
+</p>
+
+<div class="password-display" id="display"></div>
+
+<div class="keypad">
+
+<button class="key">1</button>
+<button class="key">2</button>
+<button class="key">3</button>
+
+<button class="key">4</button>
+<button class="key">5</button>
+<button class="key">6</button>
+
+<button class="key">7</button>
+<button class="key">8</button>
+<button class="key">9</button>
+
+<button class="key" id="clear">⌫</button>
+<button class="key">0</button>
+<button class="key" id="enter">✔</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- PAGE 2 MEMORIES -->
+
+<div class="page" id="page2">
+
+<div class="card">
+
+<h1>Our Memories 🌸</h1>
+
+<p class="subtitle">
+Every moment with you feels magical 💕
+</p>
+
+<div class="memory-gallery">
+
+<img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=800&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=800&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?q=80&w=800&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?q=80&w=800&auto=format&fit=crop">
+
+</div>
+
+<div class="note">
+I still smile thinking about every little moment with you.
+Every laugh, every text, every late-night talk became my favorite memory 💌
+</div>
+
+<button class="btn primary" onclick="nextPage(3)">
+Continue 💖
+</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 3 LETTER -->
+
+<div class="page" id="page3">
+
+<div class="card">
+
+<h1>For You 🥺</h1>
+
+<div class="love-letter">
+
+You became the prettiest part of my days.<br><br>
+
+Your smile feels like home,<br>
+your voice feels like comfort,<br>
+and your presence makes everything better 💕<br><br>
+
+So today I just want to ask one thing...
+
+</div>
+
+<button class="btn primary" onclick="nextPage(4)">
+Open The Question 💌
+</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 4 QUESTION -->
+
+<div class="page" id="page4">
+
+<div class="card">
+
+<img class="question-image"
+src="https://media.tenor.com/8zIN4qgN5I8AAAAi/love.gif">
+
+<h1>Will You Be My Girlfriend? 💖</h1>
+
+<div class="buttons">
+
+<button class="answer yes" id="yesBtn">
+YES 💕
+</button>
+
+<button class="answer no" id="noBtn">
+NO 😭
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- PAGE 5 FINAL -->
+
+<div class="page" id="page5">
+
+<div class="card final">
+
+<div class="music-note">🎵</div>
+
+<h2>YAYYYYY 💞</h2>
+
+<p>
+Now officially my favorite person forever 🥺💕<br><br>
+
+Thank you for making my life softer,
+happier, prettier, and filled with love 🌸
+</p>
+
+<div class="love-letter">
+I promise to keep loving you,
+annoying you,
+making you smile,
+and choosing you every single day 💌
+</div>
+
+</div>
+
+</div>
+
+<audio id="bgMusic" loop>
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+const PASSWORD = "143";
+
+let input = "";
+
+const display = document.getElementById("display");
+
+document.querySelectorAll(".key").forEach(btn=>{
+
+btn.addEventListener("click",()=>{
+
+const value = btn.innerText;
+
+if(value === "⌫"){
+input = input.slice(0,-1);
+updateDisplay();
+return;
+}
+
+if(value === "✔"){
+checkPassword();
+return;
+}
+
+if(input.length < 6){
+input += value;
+updateDisplay();
+}
+
+});
+
+});
+
+function updateDisplay(){
+display.innerText = "• ".repeat(input.length);
+}
+
+function checkPassword(){
+
+if(input === PASSWORD){
+
+confetti({
+particleCount:250,
+spread:150,
+origin:{y:0.6}
+});
+
+setTimeout(()=>{
+nextPage(2);
+},1200);
+
+}else{
+
+display.innerText = "Wrong 💔";
+
+setTimeout(()=>{
+display.innerText = "";
+input = "";
+},1000);
+
+}
+
+}
+
+function nextPage(page){
+
+document.querySelectorAll(".page").forEach(p=>{
+p.classList.remove("active");
+});
+
+document.getElementById(`page${page}`).classList.add("active");
+
+}
+
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",()=>{
+
+const x = Math.random()*220 - 100;
+const y = Math.random()*120 - 50;
+
+noBtn.style.transform = `translate(${x}px,${y}px)`;
+
+});
+
+document.getElementById("yesBtn").addEventListener("click",()=>{
+
+nextPage(5);
+
+document.getElementById("bgMusic").play();
+
+confetti({
+particleCount:400,
+spread:180,
+origin:{y:0.6}
+});
+
+bigConfetti();
+
+});
+
+function bigConfetti(){
+
+setInterval(()=>{
+
+confetti({
+particleCount:8,
+angle:60,
+spread:55,
+origin:{x:0}
+});
+
+confetti({
+particleCount:8,
+angle:120,
+spread:55,
+origin:{x:1}
+});
+
+},1000);
+
+}
+
+/* floating flowers */
+
+function createFlowers(){
+
+const flower = document.createElement("div");
+
+flower.classList.add("flower");
+
+const flowers = ["🌸","🌷","💮","💖","🩷"];
+
+flower.innerHTML =
+flowers[Math.floor(Math.random()*flowers.length)];
+
+flower.style.left = Math.random()*100 + "vw";
+
+flower.style.fontSize =
+(Math.random()*20 + 20) + "px";
+
+flower.style.animationDuration =
+(Math.random()*5 + 6) + "s";
+
+document.body.appendChild(flower);
+
+setTimeout(()=>{
+flower.remove();
+},12000);
+
+}
+
+setInterval(createFlowers,700);
+
+</script>
+
+</body>
+</html>
